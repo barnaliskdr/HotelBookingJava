@@ -1,0 +1,15 @@
+package com.hotelbooking.bookingServices.services;
+
+import com.hotelbooking.bookingServices.repository.BookingRepository;
+
+import lombok.AllArgsConstructor;
+
+
+@AllArgsConstructor
+public class BookingServices {
+	
+	private final BookingRepository bookingRepo;
+	
+	
+	
+}

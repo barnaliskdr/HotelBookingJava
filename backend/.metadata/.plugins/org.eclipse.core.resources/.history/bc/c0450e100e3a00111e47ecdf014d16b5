@@ -1,0 +1,5 @@
+package com.hotelbooking.bookingServices.model;
+
+public class RoomResponse {
+
+}

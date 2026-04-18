@@ -1,0 +1,40 @@
+package com.hotelbooking.bookingServices.services;
+
+import java.sql.Date;
+import java.time.LocalDateTime;
+
+import com.hotelbooking.bookingServices.model.Booking;
+import com.hotelbooking.bookingServices.model.BookingRequest;
+import com.hotelbooking.bookingServices.repository.BookingRepository;
+
+import lombok.AllArgsConstructor;
+
+
+@AllArgsConstructor
+public class BookingService {
+	
+	private final BookingRepository bookingRepo;
+	
+	public Booking createBookingService(BookingRequest bookingReq)
+	{
+		String roomId = bookingReq.getRoomId();
+		String hotelId = bookingReq.getHotelId();
+		String userId = bookingReq.getUserId();
+		LocalDateTime checkInDate = bookingReq.getCheckinDate();
+		
+//		String url = ""
+		LocalDateTime createdAt = LocalDateTime.now();
+		
+		Booking booking = new Booking();
+		booking.setHotelId(hotelId);
+		booking.setRoomId(roomId);
+		booking.setUserId(userId);
+		booking.setCheckinDateTime(checkInDate);
+		
+		
+//		bookingRepo.save()
+		
+		return null;
+	}
+	
+}

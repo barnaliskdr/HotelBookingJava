@@ -1,0 +1,91 @@
+package com.hotelbooking.bookingServices.services;
+
+import java.sql.Date;
+import java.time.LocalDateTime;
+import java.util.List;
+
+import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.client.RestTemplate;
+ 
+
+import com.hotelbooking.bookingServices.model.Booking;
+import com.hotelbooking.bookingServices.model.BookingRequest;
+import com.hotelbooking.bookingServices.model.HotelResponse;
+import com.hotelbooking.bookingServices.model.RoomResponse;
+import com.hotelbooking.bookingServices.repository.BookingRepository;
+
+import lombok.AllArgsConstructor;
+
+
+@AllArgsConstructor
+public class BookingService {
+	
+	private final BookingRepository bookingRepo;
+	
+	private final RestTemplate restTemplate;
+	
+	public Booking createBookingService(BookingRequest bookingReq) 
+	{
+		try {
+		String roomId = bookingReq.getRoomId();
+		String hotelId = bookingReq.getHotelId();
+		String userId = bookingReq.getUserId();
+		LocalDateTime checkInDate = bookingReq.getCheckInDate();
+		
+		String hotelurl = "http://localhost:8083/hotels/getById/{hotelId}";
+		String roomurl = "http://localhost:8085/rooms/getRoomById/{roomId}";
+		
+		ResponseEntity<HotelResponse> hotelResponse =
+		        restTemplate.exchange(
+		                hotelurl,
+		                HttpMethod.GET,
+		                null,
+		                HotelResponse.class,
+		                hotelId
+		        ) ;
+    	System.out.println("response: "+ hotelResponse);
+    	HotelResponse hotel = hotelResponse.getBody();
+    	
+    	
+    	ResponseEntity<RoomResponse> roomResponse =
+		        restTemplate.exchange(
+		                roomurl,
+		                HttpMethod.GET,
+		                null,
+		                RoomResponse.class,
+		                hotelId
+		        ) ;
+    	
+    	RoomResponse room = roomResponse.getBody();
+    	System.out.println("room response:"+ room);
+    	
+    	if (hotel == null) {
+    	    throw new RuntimeException("Hotel not found");
+    	}
+    	else if(room == null)
+    	{
+    		 throw new RuntimeException("Room not found");
+    	}
+    	else {
+				LocalDateTime createdAt = LocalDateTime.now();
+				Booking booking = new Booking();
+				booking.setHotelId(hotelId);
+				booking.setRoomId(roomId);
+				booking.setUserId(userId);
+				booking.setCheckinDateTime(checkInDate);
+				booking.setCreatedAt(createdAt);
+				
+				bookingRepo.save(booking);
+    		}
+		}
+		catch(Exception ex)
+		{
+//			throw new Exception("Error in creating booking:"+ ex.getMessage());
+			throw new RuntimeException("Error while saving RoomType: " + ex.getMessage());
+		}
+		return null;
+	}
+	
+}

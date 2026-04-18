@@ -1,0 +1,7 @@
+package com.hotelbooking.bookingServices.repository;
+
+public interface BookingRepository extends JpaRepository<Booking, String> {
+	
+	
+
+}

@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: hotel-service
+  datasource:
+#    url: jdbc:postgresql://ep-twilight-art-ah6pmz3z-pooler.c-3.us-east-1.aws.neon.tech/hotelbooking?sslmode=require&channel_binding=require
+#    url: jdbc:postgresql://ep-morning-mouse-ah8o6usu-pooler.c-3.us-east-1.aws.neon.tech/neondb?user=neondb_owner&password=npg_dyqgJ0NmRV9U&sslmode=require&channelBinding=require
+#    username: neondb_owner
+#    password: npg_dyqgJ0NmRV9U
+     url: jdbc:postgresql://ep-morning-mouse-ah8o6usu-pooler.c-3.us-east-1.aws.neon.tech/neondb?sslmode=require
+     username: neondb_owner
+     password: npg_dyqgJ0NmRV9U
+  jpa:
+    database: postgresql
+    show-sql: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+server:
+  port: 8083

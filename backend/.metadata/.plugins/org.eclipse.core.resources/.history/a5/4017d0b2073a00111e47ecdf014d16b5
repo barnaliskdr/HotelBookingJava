@@ -1,0 +1,73 @@
+package com.hotelbooking.bookingServices.services;
+
+import java.sql.Date;
+import java.time.LocalDateTime;
+import java.util.List;
+
+import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.client.RestTemplate;
+
+import com.hotelbooking.bookingServices.model.Booking;
+import com.hotelbooking.bookingServices.model.BookingRequest;
+import com.hotelbooking.bookingServices.model.HotelResponse;
+import com.hotelbooking.bookingServices.repository.BookingRepository;
+
+import lombok.AllArgsConstructor;
+
+
+@AllArgsConstructor
+public class BookingService {
+	
+	private final BookingRepository bookingRepo;
+	
+	private final RestTemplate restTemplate;
+	
+	public Booking createBookingService(BookingRequest bookingReq) 
+	{
+		try {
+		String roomId = bookingReq.getRoomId();
+		String hotelId = bookingReq.getHotelId();
+		String userId = bookingReq.getUserId();
+		LocalDateTime checkInDate = bookingReq.getCheckInDate();
+		
+		String url = "http://localhost:8083/hotels/getById/{hotelId}";
+		
+		ResponseEntity<HotelResponse> response =
+		        restTemplate.exchange(
+		                url,
+		                HttpMethod.GET,
+		                null,
+		                HotelResponse.class,
+		                hotelId
+		        );
+    	System.out.println("response: "+response);
+    	
+    	HotelResponse hotel = response.getBody();
+    	
+    	if (hotel == null) {
+    	    throw new RuntimeException("Hotel not found");
+    	}
+
+
+		LocalDateTime createdAt = LocalDateTime.now();
+		
+		Booking booking = new Booking();
+		booking.setHotelId(hotelId);
+		booking.setRoomId(roomId);
+		booking.setUserId(userId);
+		booking.setCheckinDateTime(checkInDate);
+		booking.setCreatedAt(createdAt);
+		
+		bookingRepo.save(booking);
+		}
+		catch(Exception ex)
+		{
+//			throw new Exception("Error in creating booking:"+ ex.getMessage());
+			throw new RuntimeException("Error while saving RoomType: " + ex.getMessage());
+		}
+		return null;
+	}
+	
+}
